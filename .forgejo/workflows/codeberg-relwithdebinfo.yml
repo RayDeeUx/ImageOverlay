@@ -35,7 +35,7 @@ jobs:
     name: ${{ matrix.config.name }}
     runs-on: codeberg-medium
     container:
-      image: prevter/geode-sdk:${{ matrix.config.image }}
+      image: prevter/geode-sdk:${{ matrix.config.image }}-latest
 
     steps:
       - name: Checkout repository
