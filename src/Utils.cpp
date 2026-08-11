@@ -70,9 +70,9 @@ namespace Utils {
 	ImageOverlaySprite* getIOS() { return Manager::get()->current; }
 
 	void handleIOS() {
+		if (!Utils::modEnabled()) return Utils::hideIOS();
 		ImageOverlaySprite* ios = Utils::getIOS();
 		const Manager* manager = Manager::get();
-		if (!Utils::modEnabled()) return Utils::hideIOS();
 		const GJBaseGameLayer* gjbgl = GJBaseGameLayer::get();
 		const LevelEditorLayer* lel = LevelEditorLayer::get();
 		const PlayLayer* pl = PlayLayer::get();
@@ -86,20 +86,9 @@ namespace Utils {
 			if (pl) {
 				const VisibilityInPlayLayer playLayerVisibility = manager->visibilityInPlayLayer;
 				if (playLayerVisibility == VisibilityInPlayLayer::AlwaysVisible || playLayerVisibility == VisibilityInPlayLayer::AlwaysHidden) {
-					if (playLayerVisibility == VisibilityInPlayLayer::AlwaysVisible) ios->setVisible(true);
-					else ios->setVisible(false);
-				} else if (playLayerVisibility == VisibilityInPlayLayer::OnlyShowWhenDead || playLayerVisibility == VisibilityInPlayLayer::OnlyHideWhenDead) {
-					if (const PlayerObject* player = pl->m_player1) {
-						const bool onlyShowWhenDead = playLayerVisibility == VisibilityInPlayLayer::OnlyShowWhenDead;
-						const bool onlyHideWhenDead = playLayerVisibility == VisibilityInPlayLayer::OnlyHideWhenDead;
-						if (player->m_isDead) {
-							if (onlyShowWhenDead) Utils::showIOS();
-							else if (onlyHideWhenDead) Utils::hideIOS();
-						} else {
-							if (onlyShowWhenDead) Utils::hideIOS();
-							else if (onlyHideWhenDead) Utils::showIOS();
-						}
-					}
+					playLayerVisibility == VisibilityInPlayLayer::AlwaysVisible ? Utils::showIOS() : Utils::hideIOS();
+				} else if (const PlayerObject* player = pl->m_player1; player && (playLayerVisibility == VisibilityInPlayLayer::OnlyShowWhenDead || playLayerVisibility == VisibilityInPlayLayer::OnlyHideWhenDead)) {
+					player->m_isDead ? (playLayerVisibility == VisibilityInPlayLayer::OnlyShowWhenDead ? Utils::showIOS() : Utils::hideIOS()) : (playLayerVisibility == VisibilityInPlayLayer::OnlyHideWhenDead ? Utils::showIOS() : Utils::hideIOS());
 				}
 			} else if (lel) {
 				manager->hideInLevelEditorLayer ? Utils::hideIOS() : Utils::showIOS();
