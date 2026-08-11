@@ -128,6 +128,8 @@ public:
 	static void hardReload() {
 		Manager* instance = Manager::get();
 
+		if (instance->current) instance->current->removeMeAndCleanup();
+
 		instance->current = nullptr;
 		instance->imageFileExists = false;
 		instance->iosIsAnimated = false;
@@ -148,17 +150,12 @@ public:
 		Manager* instance = Manager::get();
 		if (!instance->imageFileExists) return;
 
-		if (instance->current) {
-			instance->current->setItAllUp();
-			if (!instance->current->getParent() && geode::OverlayManager::get()) geode::OverlayManager::get()->addChild(instance->current);
-			return;
-		}
+		if (instance->current) return instance->current->setItAllUp();
 
 		instance->current = ImageOverlaySprite::create(instance->imageFileString.c_str());
 		if (!instance->current) return;
 
 		instance->current->setItAllUp();
-		if (geode::OverlayManager::get()) geode::OverlayManager::get()->addChild(instance->current);
 	}
 
 	static void loadStuff() {

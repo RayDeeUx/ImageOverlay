@@ -37,6 +37,8 @@ void ImageOverlaySprite::setItAllUp() {
 	this->setTag(20260810);
 	this->schedule(schedule_selector(ImageOverlaySprite::scheduledFunc));
 
+	if (!this->getParent() && geode::OverlayManager::get()) geode::OverlayManager::get()->addChild(this);
+
 	manager->iosIsAnimated = imgp::AnimatedSprite::from(this)->isAnimated();
 	if (!manager->iosIsAnimated) return;
 

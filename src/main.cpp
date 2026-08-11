@@ -63,13 +63,14 @@ $on_mod(Loaded) {
 }
 
 $on_game(Loaded) {
-	if (!Utils::getBool("showAsSoonAsPossible") || !Manager::get()->current) Manager::loadStuff();
+	if (Utils::getBool("showAsSoonAsPossible") && Manager::get()->current) return;
+	Manager::loadStuff();
 }
 
 class $modify(MyLoadingLayer, LoadingLayer) {
 	bool init(bool fuckOff) {
 		if (!LoadingLayer::init(fuckOff)) return false;
-		if (fuckOff || !Utils::getBool("showAsSoonAsPossible")) return true;
+		if (fuckOff || !Utils::getBool("showAsSoonAsPossible") || Manager::get()->current) return true;
 		Manager::loadStuff();
 		return true;
 	}
