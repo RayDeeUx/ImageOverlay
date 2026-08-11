@@ -1,0 +1,159 @@
+{
+	"geode": "5.8.1",
+	"gd": {
+		"win": "2.2081",
+		"mac": "2.2081",
+		"ios": "2.2081",
+		"android": "2.2081"
+	},
+	"id": "raydeeux.imageoverlay",
+	"name": "ImageOverlay",
+	"version": "v1.0.0",
+	"developer": "RayDeeUx",
+	"description": "Add an image (animated or otherwise) that persists between scenes.",
+	"early-load": true,
+	"repository": "https://codeberg.org/RayDeeUx/ImageOverlay",
+	"settings": {
+		"enabled": {
+			"name": "Enabled",
+			"description": "Toggles the mod.",
+			"type": "bool",
+			"default": true
+		},
+		"imageFile": {
+			"name": "Image File",
+			"description": "GIFs, PNGs, and WEBPs supported!",
+			"type": "file",
+			"default": "",
+			"filters": [
+				{
+					"files": [ "*.png", "*.webp", "*.gif", "*.jpeg", "*.jpg", "*.apng", "*.jxl", "*.qoi" ],
+					"description": "Image files"
+				}
+			]
+		},
+		"imagePositionX": {
+			"name": "Image Position X (% of Screen Width)",
+			"type": "float",
+			"default": 50.0,
+			"min": 0.00,
+			"max": 100.0
+		},
+		"imagePositionY": {
+			"name": "Image Position Y (% of Screen Height)",
+			"type": "float",
+			"default": 50.0,
+			"min": 0.00,
+			"max": 100.0
+		},
+		"imageScaleX": {
+			"name": "Image Scale X",
+			"type": "float",
+			"default": 1.0
+		},
+		"imageScaleY": {
+			"name": "Image Scale Y",
+			"type": "float",
+			"default": 1.0
+		},
+		"imageAnchorPointX": {
+			"name": "Image Anchor Point X",
+			"type": "float",
+			"default": 0.5,
+			"min": 0.0,
+			"max": 1.0
+		},
+		"imageAnchorPointY": {
+			"name": "Image Anchor Point Y",
+			"type": "float",
+			"default": 0.5,
+			"min": 0.0,
+			"max": 1.0
+		},
+		"imageRotationX": {
+			"name": "Image Rotation X",
+			"type": "float",
+			"default": 0.0,
+			"min": 0.0,
+			"max": 360.0
+		},
+		"imageRotationY": {
+			"name": "Image Rotation Y",
+			"type": "float",
+			"default": 0.0,
+			"min": 0.0,
+			"max": 360.0
+		},
+		"imageTint": {
+			"name": "Image Tint",
+			"type": "color",
+			"default": "#FFFFFF"
+		},
+		"imageOpacity": {
+			"name": "Image Opacity",
+			"type": "int",
+			"default": 255,
+			"min": 0,
+			"max": 255
+		},
+		"animatedImagePlaybackSpeed": {
+			"name": "Animated Image Playback Speed (Negative = Reverse, 0 = Stop)",
+			"type": "float",
+			"default": 1.0,
+			"min": -32.0,
+			"max": 32.0
+		},
+		"animatedImageForceLoop": {
+			"name": "Force Loop Animated Images",
+			"description": "Force enable looping on animated images, even if the raw image itself doesn't support looping. Disabling this setting **DOES NOT FORCIBLY DISABLE LOOPING**. Instead, looping behavior will use the animated image's default behavior.",
+			"type": "bool",
+			"default": true
+		},
+		"visibilityInPlayLayer": {
+			"name": "Visibility When Playing Levels",
+			"description": "Adjust the visibility of the image when playing levels.",
+			"type": "string",
+			"default": "Always Visible",
+			"one-of": [
+				"Only Show When Dead",
+				"Always Visible",
+				"Only Hide When Dead",
+				"Always Hidden"
+			]
+		},
+		"hideInLevelEditorLayer": {
+			"name": "Hide When Editing Levels",
+			"description": "Hide the image when editing levels.",
+			"type": "bool",
+			"default": true
+		},
+		"hideEverywhereElse": {
+			"name": "Hide Outside Of Levels",
+			"description": "Hides the image outside of levels.",
+			"type": "bool",
+			"default": false
+		},
+		"showAsSoonAsPossible": {
+			"name": "Show As Soon As Possible",
+			"description": "Show the image as soon as the game opens.",
+			"type": "bool",
+			"default": true
+		}
+	},
+	"dependencies": {
+		"prevter.imageplus": ">=1.0.5"
+	},
+	"resources": {
+		"sprites": [
+			"logo.png"
+		]
+	},
+	"issues": {
+		"url": "https://discord.com/channels/911701438269386882/1205523212444639292",
+		"info": "Ping me <cl>(@erymanthus)</c> in the Geode SDK Discord server's <cl>#help</c> channel if you need help. <cr>DMs are NOT accepted.</c>"
+	},
+	"links": {
+		"community": "https://discord.gg/WqZBYdBWZW",
+		"homepage": "https://discord.com/channels/822510988409831486/1206371881222144020"
+	}
+}
