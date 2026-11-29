@@ -69,6 +69,10 @@ $on_game(Loaded) {
 	Manager::loadStuff();
 }
 
+$on_game(TexturesUnloaded) {
+	Manager::hardReload();
+}
+
 $on_game(TexturesLoaded) {
 	if (isDoingTextureReloading) Manager::loadStuff();
 	isDoingTextureReloading = false;
