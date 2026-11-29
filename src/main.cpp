@@ -70,7 +70,7 @@ $on_game(Loaded) {
 }
 
 $on_game(TexturesUnloaded) {
-	Manager::hardReload();
+	Manager::hardReload(false);
 }
 
 $on_game(TexturesLoaded) {

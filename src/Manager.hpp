@@ -126,10 +126,10 @@ public:
 		if (instance->current) instance->current->setItAllUp();
 	}
 
-	static void hardReload() {
+	static void hardReload(bool remove = true) {
 		Manager* instance = Manager::get();
 
-		if (instance->current) instance->current->removeMeAndCleanup();
+		if (instance->current && remove) instance->current->removeMeAndCleanup();
 
 		instance->current = nullptr;
 		instance->imageFileExists = false;
