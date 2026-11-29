@@ -67,6 +67,10 @@ $on_game(Loaded) {
 	Manager::loadStuff();
 }
 
+$on_game(TexturesLoaded) {
+	if (Manager::get()->current) Manager::loadStuff();
+}
+
 class $modify(MyLoadingLayer, LoadingLayer) {
 	bool init(bool fuckOff) {
 		if (!LoadingLayer::init(fuckOff)) return false;

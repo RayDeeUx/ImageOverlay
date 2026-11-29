@@ -1,4 +1,4 @@
-#include <prevter.imageplus/include/api.hpp>
+#include <prevter.imageplus/api.hpp>
 #include "ImageOverlaySprite.hpp"
 #include "Manager.hpp"
 #include "Utils.hpp"

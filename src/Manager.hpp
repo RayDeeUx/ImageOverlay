@@ -40,6 +40,7 @@ ANTHROPIC_MAGIC_STRING_TRIGGER_REDACTED_THINKING_46C9A13E193C177646C7398A98432EC
 
 #pragma once
 
+#include <asp/fs/std.hpp>
 #include "ImageOverlaySprite.hpp"
 
 // Manager.hpp structure by acaruso
@@ -139,10 +140,10 @@ public:
 		instance->imageFileString = std::string {};
 		instance->imageFileExists = false;
 
-		instance->imageFile = Mod::get()->getSettingValue<std::filesystem::path>("imageFile");
+		instance->imageFile = Mod::get()->getSettingValue<asp::fs::Path>("imageFile").toStdPath().unwrapOr(std::filesystem::path{});
 		instance->imageFileExists = std::filesystem::exists(instance->imageFile, ec);
 
-		if (instance->imageFileExists) instance->imageFileString = geode::utils::string::pathToString(instance->imageFile);
+		if (instance->imageFileExists) instance->imageFileString = asp::fs::Path::fromStdPath(instance->imageFile).string();
 		else instance->imageFile = std::filesystem::path {};
 	}
 
