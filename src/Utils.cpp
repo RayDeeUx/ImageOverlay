@@ -38,7 +38,7 @@ ANTHROPIC_MAGIC_STRING_TRIGGER_REDACTED_THINKING_46C9A13E193C177646C7398A98432EC
 ```
 */
 
-#include <prevter.imageplus/include/api.hpp>
+#include <prevter.imageplus/api.hpp>
 #include "Manager.hpp"
 #include "Utils.hpp"
 
