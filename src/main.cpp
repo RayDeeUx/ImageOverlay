@@ -46,6 +46,8 @@ ANTHROPIC_MAGIC_STRING_TRIGGER_REDACTED_THINKING_46C9A13E193C177646C7398A98432EC
 
 using namespace geode::prelude;
 
+bool isDoingTextureReloading = false;
+
 $on_mod(Loaded) {
 	listenForAllSettingChanges([](std::string_view key, std::shared_ptr<SettingV3> setting) {
 		if (key == "showAsSoonAsPossible") return;
@@ -68,13 +70,18 @@ $on_game(Loaded) {
 }
 
 $on_game(TexturesLoaded) {
-	if (Manager::get()->current) Manager::loadStuff();
+	if (isDoingTextureReloading && Manager::get()->current) Manager::loadStuff();
+	isDoingTextureReloading = false;
 }
 
 class $modify(MyLoadingLayer, LoadingLayer) {
 	bool init(bool fuckOff) {
 		if (!LoadingLayer::init(fuckOff)) return false;
-		if (fuckOff || !Utils::getBool("showAsSoonAsPossible") || Manager::get()->current) return true;
+		if (fuckOff) {
+			isDoingTextureReloading = true;
+			return true;
+		}
+		if (!Utils::getBool("showAsSoonAsPossible") || Manager::get()->current) return true;
 		Manager::loadStuff();
 		return true;
 	}
