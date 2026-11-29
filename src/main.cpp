@@ -70,7 +70,7 @@ $on_game(Loaded) {
 }
 
 $on_game(TexturesLoaded) {
-	if (isDoingTextureReloading && Manager::get()->current) Manager::loadStuff();
+	if (isDoingTextureReloading) Manager::loadStuff();
 	isDoingTextureReloading = false;
 }
 
