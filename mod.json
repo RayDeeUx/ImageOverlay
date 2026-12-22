@@ -8,7 +8,7 @@
 	},
 	"id": "raydeeux.imageoverlay",
 	"name": "ImageOverlay",
-	"version": "v1.0.0",
+	"version": "v1.0.1",
 	"developer": "RayDeeUx",
 	"description": "Add an image (animated or otherwise) that persists between scenes.",
 	"early-load": true,
